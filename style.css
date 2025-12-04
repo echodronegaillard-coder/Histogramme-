@@ -1,0 +1,128 @@
+:root {
+  --bg: #f7f7f7;
+  --text: #222;
+  --card-bg: #ffffff;
+  --border: #374bbd;
+  --canvas-bg: #fff;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, Arial, sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+.container {
+  margin: auto;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.theme-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  cursor: pointer;
+}
+
+.canvas-wrap {
+  width: 100%;
+  max-width: 425px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #333;
+  background: var(--canvas-bg);
+}
+
+.controls {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.control {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.label { font-weight: 700; margin-bottom: 6px; }
+.value { font-variant-numeric: tabular-nums; }
+.buttons { margin-top: 8px; display: flex; justify-content: center; gap: 10px; }
+button { padding: 8px 14px; font-size: 14px; cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: var(--card-bg); }
+button:hover { background: #eee; }
+
+.interpretation {
+  text-align: center;
+  font-weight: 600;
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.interp-ok { color: #0a7c2f; background: #e8f6ee; border: 1px solid #cfe9d7; }
+.interp-low { color: #b02a2a; background: #fbeaea; border: 1px solid #f3caca; }
+.interp-high { color: #b26a00; background: #fff4e5; border: 1px solid #ffe0b2; }
+
+.status { color: #555; font-size: 13px; text-align: center; }
+
+/* Mode sombre */
+body.dark {
+  --bg: #121212;
+  --text: #f0f0f0;
+  --card-bg: #1e1e1e;
+  --border: #444;
+  --canvas-bg: #1e1e1e;
+}
+body.dark button:hover { background: #333; }
+/* --- Légende visuelle sous l’histogramme --- */
+.legend {
+  margin-top: 6px;
+}
+
+.legend .gradient {
+  height: 20px;
+  background: linear-gradient(to right, black, white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.legend .labels {
+  display: grid;                     /* 3 colonnes égales */
+  grid-template-columns: 1fr 1fr 1fr;
+  font-size: 13px;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.legend .labels span {
+  text-align: center;                /* chaque texte centré dans sa colonne */
+}
+
+.legend .labels .center {
+  font-weight: 600;                  /* mettre en valeur le centre */
+}

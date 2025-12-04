@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Histogramme Photo — ISO / Vitesse / Ouverture</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Histogramme interactif</h1>
+
+    <!-- Bouton pour activer/désactiver le mode sombre -->
+    <button id="toggleTheme" class="theme-btn">🌙 Mode sombre</button>
+
+    <!-- Histogramme -->
+    <div class="canvas-wrap">
+      <canvas id="histogram" aria-label="Histogramme"></canvas>
+      <!-- Légende visuelle avec dégradé -->
+      <div class="legend">
+        <div class="gradient"></div>
+        <div class="labels">
+          <span class="left">Noirs</span>
+          <span class="center">Tons moyens</span>
+          <span class="right">Hautes lumières</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Réglages en colonne -->
+    <div class="controls">
+      <div class="control">
+        <div class="label">ISO</div>
+        <div id="isoValue" class="value">100</div>
+        <div class="buttons">
+          <button id="isoMinus" type="button">−</button>
+          <button id="isoPlus" type="button">+</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="label">Vitesse</div>
+        <div id="shutterValue" class="value">1/125</div>
+        <div class="buttons">
+          <button id="shutterMinus" type="button">−</button>
+          <button id="shutterPlus" type="button">+</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="label">Ouverture</div>
+        <div class="value">f/<span id="apertureValue">5.6</span></div>
+        <div class="buttons">
+          <button id="apertureMinus" type="button">−</button>
+          <button id="aperturePlus" type="button">+</button>
+        </div>
+      </div>
+
+      <!-- Interprétation pédagogique -->
+      <div id="interpretation" class="interpretation interp-ok">Analyse : Correct</div>
+      <div id="status" class="status">Prêt</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
